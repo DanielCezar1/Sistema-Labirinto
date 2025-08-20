@@ -1,0 +1,518 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #dff1cd;
+    color: #1f4519;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Container central */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Cabeçalho */
+header {
+    background-color: transparent;
+    padding: 20px 0;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 220px;
+}
+
+
+/* Navegação */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 40px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #1f4519;
+    font-weight: 500;
+    transition: color 0.3s;
+    font-size: 120%;
+}
+
+nav ul li a:hover {
+    color: #2e6a28;
+}
+
+/* Seção de Introdução */
+.intro {
+    text-align: center;
+    padding: 45px 0 60px;
+}
+
+.intro .icon img {
+    width: 230px;
+    margin-bottom: 5px;
+}
+
+.intro h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.intro p {
+    font-size: 18px;
+    color: #394f21;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.btn {
+    background-color: #1f4519;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-block;
+    transition: background-color 0.3s;
+    border: none;
+}
+
+.btn:hover {
+    background-color: #2e6a28;
+}
+
+/* Seção das Unidades */
+.unidades {
+    text-align: center;
+    padding-bottom: 60px;
+}
+
+.unidades h3 {
+    font-size: 21.5px;
+    margin-bottom: 15px;
+}
+
+/* Layout das UCs em duas linhas específicas */
+.botoes-unidades {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 12px;
+    width: 100%;
+}
+
+/* Primeira linha com 6 botões */
+.botoes-unidades:first-of-type {
+    justify-content: center;
+}
+
+/* Segunda linha com 4 botões */
+.botoes-unidades:last-of-type {
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.botoes-unidades a {
+    text-decoration: none;
+}
+
+.botoes-unidades button {
+    background-color: #1f4519;
+    font-weight: 600;
+    color: #dbebc7;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    white-space: nowrap;
+    min-width: 60px;
+    font-size: 14px;
+}
+
+.botoes-unidades button:hover {
+    background-color: #2e6a28;
+}
+
+.unidades p {
+    font-size: 13px;
+    color: #2e4729;
+}
+
+.video-container iframe {
+    width: 640px;
+    height: 380px;
+}
+
+/* Rodapé */
+
+/* Responsividade */
+@media (max-width: 900px) {
+    .container {
+        padding: 0 10px;
+    }
+
+    header .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    nav ul {
+        gap: 20px;
+        font-size: 95%;
+    }
+
+    .logo img {
+        width: 160px;
+    }
+
+    .intro .icon img {
+        width: 150px;
+    }
+}
+
+@media (max-width: 700px) {
+    .intro {
+        padding: 40px 0 30px;
+    }
+
+    .intro h2 {
+        font-size: 22px;
+    }
+
+    .intro p {
+        font-size: 15px;
+    }
+
+    .botoes-unidades {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .botoes-unidades button {
+        width: 100%;
+        font-size: 16px;
+        padding: 12px 0;
+    }
+
+    .unidades h3 {
+        font-size: 17px;
+    }
+
+    .video-container iframe {
+        width: 340px;
+        height: 180px;
+    }
+}
+
+@media (max-width: 500px) {
+    .logo img {
+        width: 110px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .intro .icon img {
+        width: 90px;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 14px 0;
+        font-size: 16px;
+    }
+
+    .container {
+        padding: 0 4px;
+    }
+
+
+    .video-container iframe {
+        width: 340px;
+        height: 180px;
+    }
+}
+
+/* Menu Hambúrguer personalizado */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    justify-content: center;
+    align-items: center;
+    z-index: 1001;
+    background: #dff1cd;
+    border-radius: 8px;
+    border: 1px solid #b2c9a7;
+    box-shadow: 0 2px 8px rgba(31, 69, 25, 0.07);
+}
+
+.menu-toggle span {
+    height: 4px;
+    width: 28px;
+    background: #1f4519;
+    margin: 4px 0;
+    border-radius: 2px;
+    transition: 0.4s;
+    display: block;
+}
+
+/* Animação do hambúrguer para X */
+.menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(8px, -8px);
+}
+
+@media (max-width: 900px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100vw;
+        background: #dff1cd;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 0;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        z-index: 1000;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    nav ul li {
+        width: 100%;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    nav ul li:last-child {
+        border-bottom: none;
+    }
+
+    nav ul li a {
+        display: block;
+        width: 100%;
+        padding: 18px 24px;
+        font-size: 110%;
+        color: #1f4519;
+        background: transparent;
+    }
+
+    nav ul li a:active {
+        background: #cbeab2;
+    }
+}
+
+
+/* Scroll Animation */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Header responsivo */
+@media (max-width: 900px) {
+    header .container {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        order: 2;
+    }
+
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100vw;
+        background: #fff;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 0;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        z-index: 1000;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    nav ul li {
+        width: 100%;
+        border-bottom: 1px solid #e0e0e0;
+    }
+
+    nav ul li:last-child {
+        border-bottom: none;
+    }
+
+    nav ul li a {
+        display: block;
+        width: 100%;
+        padding: 18px 24px;
+        font-size: 110%;
+    }
+}
+
+
+/* Botão fechar menu - REMOVIDO */
+/* .close-menu {
+    background: #1f4519;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: background-color 0.3s;
+    display: none;
+}
+
+.close-menu:hover {
+    background: #2e6a28;
+} */
+
+@media (max-width: 900px) {
+    .logo {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    /* .close-menu {
+        display: none;
+    } */
+}
+
+@media (max-width: 500px) {
+    .logo img {
+        width: 150px;
+        padding-left: 10px;
+    }
+
+    nav ul li a {
+        font-size: 100%;
+        padding: 16px 20px;
+    }
+
+    /* .close-menu {
+        width: 25px;
+        height: 25px;
+        font-size: 14px;
+    } */
+}
+
+/* Responsividade das UCs - layout adaptativo para mobile */
+@media (max-width: 900px) {
+    .botoes-unidades {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-bottom: 15px;
+    }
+
+    .botoes-unidades button {
+        padding: 8px 6px;
+        font-size: 12px;
+        width: 100%;
+        min-width: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .botoes-unidades {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+    }
+
+    .botoes-unidades button {
+        padding: 6px 4px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 400px) {
+    .botoes-unidades {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+    .dev{
+        font-size: 13px !important;
+        
+    }
+
+    .notification-header img{
+        width: 350px;
+        height: 250px;
+        border-radius: 20px;
+    }
+
+    .botoes-unidades button {
+        padding: 5px 3px;
+        font-size: 10px;
+    }
+}
